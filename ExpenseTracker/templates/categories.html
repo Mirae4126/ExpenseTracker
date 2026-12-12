@@ -1,0 +1,15 @@
+{% extends "base.html" %}
+{% block title %}Categories | Expense Tracker{% endblock %}
+{% block content %}
+<div class="page-heading"><div><span class="eyebrow blue-eyebrow">ORGANIZE YOUR MONEY</span><h1>Categories</h1><p class="muted">Group your income and expenses so they're easier to understand.</p></div></div>
+<section class="panel">
+<h2>Add a category</h2>
+<form method="POST" class="inline-form"><input type="text" name="category_name" placeholder="e.g. School supplies" maxlength="100" required><select name="category_type" required><option value="Expense">Expense</option><option value="Income">Income</option></select><button class="btn" type="submit">＋ Add category</button></form>
+</section>
+<section class="panel">
+<h2>Your categories</h2>
+{% if categories %}<div class="table-wrap"><table><thead><tr><th>CATEGORY NAME</th><th>TYPE</th><th>ACTION</th></tr></thead><tbody>
+{% for category in categories %}<tr><td class="description-cell">{{ category.category_name }}</td><td><span class="type-pill {{ 'income-pill' if category.category_type == 'Income' else 'expense-pill' }}">{{ category.category_type }}</span></td><td><form method="POST" action="{{ url_for('delete_category', category_id=category.category_id) }}" onsubmit="return confirm('Delete this category?');"><button class="btn small danger" type="submit">Delete</button></form></td></tr>{% endfor %}
+</tbody></table></div>{% else %}<p class="empty">No categories yet.</p>{% endif %}
+</section>
+{% endblock %}

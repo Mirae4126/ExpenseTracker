@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{% block title %}Expense Tracker{% endblock %}</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Nunito:wght@700;800;900&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+    <div class="ocean-glow glow-one"></div>
+    <div class="ocean-glow glow-two"></div>
+    {% if session.get('user_id') %}
+    <nav class="navbar">
+        <a class="brand" href="{{ url_for('dashboard') }}">
+            <span class="brand-icon">🌊</span>
+            <span>Expense<span class="brand-light">Tracker</span><small>MAKE EVERY PESO COUNT</small></span>
+        </a>
+        <div class="nav-links">
+            <a href="{{ url_for('dashboard') }}" class="{% if request.endpoint == 'dashboard' %}active{% endif %}">⌂ Dashboard</a>
+            <a href="{{ url_for('transactions') }}" class="{% if request.endpoint in ['transactions','add_transaction','edit_transaction'] %}active{% endif %}">↗ Transactions</a>
+            <a href="{{ url_for('categories') }}" class="{% if request.endpoint == 'categories' %}active{% endif %}">▦ Categories</a>
+            <a class="logout-link" href="{{ url_for('logout') }}">↪ Logout</a>
+        </div>
+    </nav>
+    {% endif %}
+
+    <main class="container {% if not session.get('user_id') %}auth-container{% endif %}">
+        {% with messages = get_flashed_messages(with_categories=true) %}
+            {% if messages %}
+                {% for category, message in messages %}
+                    <div class="alert {{ category }}"><span>{{ '✓' if category == 'success' else '!' }}</span>{{ message }}</div>
+                {% endfor %}
+            {% endif %}
+        {% endwith %}
+        {% block content %}{% endblock %}
+    </main>
+    <footer class="footer">🌊 Keep your finances flowing in the right direction.</footer>
+</body>
+</html>

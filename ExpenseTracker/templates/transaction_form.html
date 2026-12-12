@@ -1,0 +1,16 @@
+{% extends "base.html" %}
+{% block title %}{{ page_title }} | Expense Tracker{% endblock %}
+{% block content %}
+<div class="page-heading"><div><span class="eyebrow blue-eyebrow">KEEP YOUR RECORDS FRESH</span><h1>{{ page_title }}</h1><p class="muted">Enter the details of your money movement.</p></div></div>
+<div class="form-card">
+<form method="POST">
+    <label>Category</label><select name="category_id" required><option value="">Choose a category</option>
+        {% for category in categories %}<option value="{{ category.category_id }}" {% if transaction and transaction.category_id == category.category_id %}selected{% endif %}>{{ category.category_name }} ({{ category.category_type }})</option>{% endfor %}
+    </select>
+    <label>Amount (₱)</label><input type="number" name="amount" min="0.01" step="0.01" placeholder="0.00" value="{{ transaction.amount if transaction else '' }}" required>
+    <label>Description</label><input type="text" name="description" maxlength="200" placeholder="What was this transaction for?" value="{{ transaction.description if transaction else '' }}" required>
+    <label>Date</label><input type="date" name="transaction_date" value="{{ transaction.transaction_date if transaction else '' }}" required>
+    <div class="form-actions"><button class="btn" type="submit">Save transaction ✓</button><a class="btn secondary" href="{{ url_for('transactions') }}">Cancel</a></div>
+</form>
+</div>
+{% endblock %}

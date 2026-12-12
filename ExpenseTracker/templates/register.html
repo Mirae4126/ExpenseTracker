@@ -1,0 +1,20 @@
+{% extends "base.html" %}
+{% block title %}Register | Expense Tracker{% endblock %}
+{% block content %}
+<div class="auth-shell">
+    <div class="auth-art">
+        <span class="auth-brand">🌊 ExpenseTracker</span>
+        <div class="auth-art-copy"><span class="eyebrow">START YOUR FINANCIAL JOURNEY</span><h1>Small steps.<br><em>Big savings.</em></h1><p>Build better money habits, one transaction at a time.</p></div>
+        <div class="auth-wave one"></div><div class="auth-wave two"></div><div class="auth-wave three"></div>
+    </div>
+    <div class="auth-card">
+        <span class="form-kicker">JOIN EXPENSE TRACKER</span><h2>Create your account</h2><p class="muted">It only takes a minute to get started.</p>
+        <form method="POST">
+            <label>Username</label><input type="text" name="username" minlength="3" placeholder="At least 3 characters" required>
+            <label>Password</label><input type="password" name="password" minlength="6" placeholder="At least 6 characters" required>
+            <button type="submit" class="btn full">Create account →</button>
+        </form>
+        <p class="center">Already have an account? <a href="{{ url_for('login') }}">Log in</a></p>
+    </div>
+</div>
+{% endblock %}

@@ -1,0 +1,22 @@
+{% extends "base.html" %}
+{% block title %}Transactions | Expense Tracker{% endblock %}
+{% block content %}
+<div class="page-heading"><div><span class="eyebrow blue-eyebrow">MONEY MOVEMENT</span><h1>Transactions</h1><p class="muted">Every peso has a place. Keep your records up to date.</p></div><a class="btn" href="{{ url_for('add_transaction') }}">＋ Add transaction</a></div>
+<section class="panel transactions-panel">
+{% if transactions %}
+<div class="table-wrap"><table>
+<thead><tr><th>DATE</th><th>DESCRIPTION</th><th>CATEGORY</th><th>TYPE</th><th>AMOUNT</th><th>ACTIONS</th></tr></thead>
+<tbody>
+{% for item in transactions %}
+<tr>
+<td>{{ item.transaction_date }}</td><td class="description-cell">{{ item.description }}</td><td><span class="category-pill">{{ item.category_name }}</span></td>
+<td><span class="type-pill {{ 'income-pill' if item.category_type == 'Income' else 'expense-pill' }}">{{ item.category_type }}</span></td>
+<td class="{{ 'text-income' if item.category_type == 'Income' else 'text-expense' }}">₱{{ "%.2f"|format(item.amount) }}</td>
+<td class="actions"><a class="btn small secondary" href="{{ url_for('edit_transaction', transaction_id=item.transaction_id) }}">Edit</a>
+<form method="POST" action="{{ url_for('delete_transaction', transaction_id=item.transaction_id) }}" onsubmit="return confirm('Delete this transaction?');"><button class="btn small danger" type="submit">Delete</button></form></td>
+</tr>
+{% endfor %}
+</tbody></table></div>
+{% else %}<div class="empty-state"><span>🐚</span><h3>No transactions yet</h3><p>Add your first income or expense record.</p><a class="btn" href="{{ url_for('add_transaction') }}">Add transaction</a></div>{% endif %}
+</section>
+{% endblock %}
