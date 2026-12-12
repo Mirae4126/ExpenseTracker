@@ -1,0 +1,59 @@
+{% extends "base.html" %}
+{% block title %}Dashboard | Expense Tracker{% endblock %}
+{% block content %}
+<section class="welcome-banner">
+    <div class="banner-content">
+        <span class="eyebrow">YOUR MONEY, YOUR CONTROL</span>
+        <h1>Ride the wave of<br><em>smart spending.</em></h1>
+        <p>Hello, {{ session.get('username') }}! Here's your financial snapshot.</p>
+        <a class="btn btn-white" href="{{ url_for('add_transaction') }}">＋ Add a transaction</a>
+    </div>
+    <div class="banner-art" aria-hidden="true">
+        <div class="sun"></div><div class="wave wave-a"></div><div class="wave wave-b"></div><div class="wave wave-c"></div>
+        <div class="coin coin-one">₱</div><div class="coin coin-two">₱</div>
+    </div>
+    <div class="banner-bubbles"></div>
+</section>
+
+<section class="summary-grid">
+    <div class="summary-card income-card">
+        <div class="summary-top"><span class="summary-icon">↗</span><span class="summary-label">TOTAL INCOME</span></div>
+        <h2>₱{{ "%.2f"|format(income) }}</h2><p>Money coming in</p>
+        <div class="card-wave"></div>
+    </div>
+    <div class="summary-card expense-card">
+        <div class="summary-top"><span class="summary-icon">↘</span><span class="summary-label">TOTAL EXPENSES</span></div>
+        <h2>₱{{ "%.2f"|format(expenses) }}</h2><p>Money going out</p>
+        <div class="card-wave"></div>
+    </div>
+    <div class="summary-card balance-card">
+        <div class="summary-top"><span class="summary-icon">₱</span><span class="summary-label">REMAINING BALANCE</span></div>
+        <h2>₱{{ "%.2f"|format(balance) }}</h2><p>Your available balance</p>
+        <div class="card-wave"></div>
+    </div>
+</section>
+
+<section class="panel transactions-panel">
+    <div class="panel-heading">
+        <div><span class="eyebrow blue-eyebrow">YOUR ACTIVITY</span><h2>Recent transactions</h2><p class="muted">A quick look at where your money goes.</p></div>
+        <a class="text-link" href="{{ url_for('transactions') }}">See all transactions →</a>
+    </div>
+    {% if recent %}
+    <div class="table-wrap"><table>
+        <thead><tr><th>DATE</th><th>DESCRIPTION</th><th>CATEGORY</th><th>TYPE</th><th class="amount-cell">AMOUNT</th></tr></thead>
+        <tbody>
+        {% for item in recent %}
+        <tr>
+            <td>{{ item.transaction_date }}</td><td class="description-cell">{{ item.description }}</td>
+            <td><span class="category-pill">{{ item.category_name }}</span></td>
+            <td><span class="type-pill {{ 'income-pill' if item.category_type == 'Income' else 'expense-pill' }}">{{ item.category_type }}</span></td>
+            <td class="amount-cell {{ 'text-income' if item.category_type == 'Income' else 'text-expense' }}">{{ '+' if item.category_type == 'Income' else '−' }} ₱{{ "%.2f"|format(item.amount) }}</td>
+        </tr>
+        {% endfor %}
+        </tbody>
+    </table></div>
+    {% else %}
+    <div class="empty-state"><span>🐚</span><h3>Your story starts here!</h3><p>No transactions yet. Add your first income or expense.</p><a class="btn" href="{{ url_for('add_transaction') }}">Add first transaction</a></div>
+    {% endif %}
+</section>
+{% endblock %}

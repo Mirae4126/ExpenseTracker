@@ -1,0 +1,20 @@
+{% extends "base.html" %}
+{% block title %}Login | Expense Tracker{% endblock %}
+{% block content %}
+<div class="auth-shell">
+    <div class="auth-art">
+        <span class="auth-brand">🌊 ExpenseTracker</span>
+        <div class="auth-art-copy"><span class="eyebrow">A FRESH WAY TO MANAGE MONEY</span><h1>Make waves.<br><em>Not money worries.</em></h1><p>Track your income, understand your spending, and stay on top of every peso.</p></div>
+        <div class="auth-wave one"></div><div class="auth-wave two"></div><div class="auth-wave three"></div>
+    </div>
+    <div class="auth-card">
+        <span class="form-kicker">WELCOME BACK</span><h2>Let's get started</h2><p class="muted">Log in to your personal finance space.</p>
+        <form method="POST">
+            <label>Username</label><input type="text" name="username" placeholder="Enter your username" required>
+            <label>Password</label><input type="password" name="password" placeholder="Enter your password" required>
+            <button type="submit" class="btn full">Login to dashboard →</button>
+        </form>
+        <p class="center">New here? <a href="{{ url_for('register') }}">Create an account</a></p>
+    </div>
+</div>
+{% endblock %}
